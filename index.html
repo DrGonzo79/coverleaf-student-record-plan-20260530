@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coverleaf — Student Continuity Record</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav><div class="brand"><span class="leaf">✦</span> Coverleaf</div><a href="docs/PRD.md">PRD</a></nav>
+    <section class="hero-grid">
+      <div>
+        <p class="eyebrow">K-12 counseling continuity platform</p>
+        <h1>One student support record that follows the kid.</h1>
+        <p class="lede">Session notes, crisis logs, parent communication, accommodation context, and transfer handoffs in one FERPA-aware timeline built for school counselors.</p>
+        <div class="actions"><a class="button" href="#demo">View prototype</a><a class="button ghost" href="docs/OFFICE_HOURS.md">Read diagnostic</a></div>
+      </div>
+      <div class="score-card">
+        <div class="score"><b>9</b><span>Opportunity</span></div>
+        <div class="score"><b>9</b><span>Problem pain</span></div>
+        <div class="score"><b>6</b><span>Build difficulty</span></div>
+        <div class="score"><b>9</b><span>Why now</span></div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="metrics">
+      <article><span>301K</span><p>“Online K-12” volume signal</p></article>
+      <article><span>+2940%</span><p>Growth shown in source trend chart</p></article>
+      <article><span>$50K–$150K</span><p>Target multi-school contract</p></article>
+      <article><span>30 min</span><p>Weekly time saved target per counselor</p></article>
+    </section>
+
+    <section class="problem">
+      <div>
+        <p class="eyebrow">Painful status quo</p>
+        <h2>Three hundred students. Three systems. One counselor trying to remember what matters.</h2>
+      </div>
+      <div class="pain-list">
+        <p>Session notes live in one app.</p><p>Crisis logs live somewhere else.</p><p>Parent emails are trapped in inboxes.</p><p>Transfer files miss the story.</p>
+      </div>
+    </section>
+
+    <section id="demo" class="dashboard">
+      <div class="dash-top">
+        <div><p class="eyebrow">Prototype dashboard</p><h2>Lincoln High counseling team</h2></div>
+        <button id="toggleRisk">Show crisis-first view</button>
+      </div>
+      <div class="app-shell">
+        <aside>
+          <h3>Caseload</h3>
+          <button class="student active" data-student="maya"><b>Maya R.</b><span>Transfer • Grade 10</span></button>
+          <button class="student" data-student="darius"><b>Darius K.</b><span>504 follow-up</span></button>
+          <button class="student" data-student="elena"><b>Elena P.</b><span>Parent meeting</span></button>
+        </aside>
+        <section class="record">
+          <div class="record-head"><div><h3 id="studentName">Maya R.</h3><p id="studentMeta">Transferred from Eastview Middle • Grade 10 • Counselor: J. Carter</p></div><span class="badge">Audit-ready</span></div>
+          <div class="kpi-row"><div><b id="minutesSaved">42</b><span>min saved this week</span></div><div><b>96%</b><span>handoff complete</span></div><div><b>2</b><span>open follow-ups</span></div></div>
+          <div class="timeline" id="timeline"></div>
+        </section>
+        <section class="handoff">
+          <h3>Transfer packet</h3>
+          <div class="mock-packet">
+            <p><b>AI draft summary</b> — counselor approval required</p>
+            <ul>
+              <li>Recent anxiety-related visits after schedule change.</li>
+              <li>Parent contact completed May 22.</li>
+              <li>Accommodation reference attached; do not expose private notes in general staff view.</li>
+            </ul>
+          </div>
+          <button class="button full">Generate redacted handoff</button>
+        </section>
+      </div>
+    </section>
+
+    <section class="workflow">
+      <p class="eyebrow">Key workflow</p>
+      <h2>From hallway conversation to protected continuity record in under three minutes.</h2>
+      <div class="steps">
+        <article><b>1</b><h3>Open student</h3><p>Search by roster, SIS ID, or transfer packet.</p></article>
+        <article><b>2</b><h3>Log event</h3><p>Session, crisis, parent contact, or accommodation reference.</p></article>
+        <article><b>3</b><h3>Approve AI summary</h3><p>Draft with citations; counselor remains accountable.</p></article>
+        <article><b>4</b><h3>Share safely</h3><p>Generate redacted packet and immutable audit trail.</p></article>
+      </div>
+    </section>
+
+    <section class="pricing">
+      <p class="eyebrow">Offer ladder</p>
+      <h2>Lead with compliance value, close with district continuity.</h2>
+      <div class="price-grid">
+        <article><h3>FERPA Checklist</h3><p class="price">Free</p><p>Lead magnet for student-support documentation reviews.</p></article>
+        <article><h3>Starter</h3><p class="price">$15/school/mo</p><p>Sandbox for small schools and champion-led exploration.</p></article>
+        <article class="featured"><h3>Paid Pilot</h3><p class="price">$10K–$25K</p><p>Semester pilot across 2–5 schools with measured time savings.</p></article>
+        <article><h3>District</h3><p class="price">$50K–$150K/yr</p><p>Scaled contract or $3–$5 per student annually.</p></article>
+      </div>
+    </section>
+
+    <section class="docs">
+      <h2>Build plan</h2>
+      <div class="doc-grid">
+        <a href="docs/CEO_REVIEW.md">CEO Review</a><a href="docs/ARCHITECTURE.md">Architecture</a><a href="docs/GTM.md">GTM</a><a href="docs/ROADMAP.md">Roadmap</a><a href="docs/RISKS.md">Risks</a><a href="research/notes.md">Research notes</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>Public build plan. Not legal, medical, or investment advice. Source idea summarized from Ideabrowser public page.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
