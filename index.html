@@ -56,13 +56,41 @@
           <button class="student" data-student="elena"><b>Elena P.</b><span>Parent meeting</span></button>
         </aside>
         <section class="record">
-          <div class="record-head"><div><h3 id="studentName">Maya R.</h3><p id="studentMeta">Transferred from Eastview Middle • Grade 10 • Counselor: J. Carter</p></div><span class="badge">Audit-ready</span></div>
-          <div class="kpi-row"><div><b id="minutesSaved">42</b><span>min saved this week</span></div><div><b>96%</b><span>handoff complete</span></div><div><b>2</b><span>open follow-ups</span></div></div>
-          <div class="timeline" id="timeline"></div>
+          <div class="record-head">
+            <div><h3 id="studentName">Maya R.</h3><p id="studentMeta">Transferred from Eastview Middle • Grade 10 • Counselor: J. Carter</p></div>
+            <div class="record-actions">
+              <button id="draftAI" class="button ghost small">✦ Draft AI summary</button>
+              <button id="openLogModal" class="button small">+ Log event</button>
+              <span class="badge">Audit-ready</span>
+            </div>
+          </div>
+          <div class="kpi-row">
+            <div><b id="minutesSaved">42</b><span>min saved this week</span></div>
+            <div><b>96%</b><span>handoff complete</span></div>
+            <div><b id="openFollowUps">2</b><span>open follow-ups</span></div>
+          </div>
+          <div id="aiPanel" class="ai-panel" hidden>
+            <div class="ai-panel-head"><span class="ai-label">✦ AI draft summary</span><span class="ai-note">Pending counselor approval</span></div>
+            <p id="aiSummaryText"></p>
+            <div class="ai-actions">
+              <button id="rejectAI" class="button ghost small">Discard</button>
+              <button id="approveAI" class="button small">Approve &amp; lock to record</button>
+            </div>
+          </div>
+          <div class="record-tabs">
+            <button class="tab active" data-tab="timeline">Timeline</button>
+            <button class="tab" data-tab="audit">Audit log</button>
+          </div>
+          <div class="tab-panel" data-panel="timeline">
+            <div class="timeline" id="timeline"></div>
+          </div>
+          <div class="tab-panel" data-panel="audit" hidden>
+            <div class="audit-log" id="auditLog"></div>
+          </div>
         </section>
         <section class="handoff">
           <h3>Transfer packet</h3>
-          <div class="mock-packet">
+          <div class="mock-packet" id="handoffBody">
             <p><b>AI draft summary</b> — counselor approval required</p>
             <ul>
               <li>Recent anxiety-related visits after schedule change.</li>
@@ -70,7 +98,7 @@
               <li>Accommodation reference attached; do not expose private notes in general staff view.</li>
             </ul>
           </div>
-          <button class="button full">Generate redacted handoff</button>
+          <button id="generateHandoff" class="button full">Generate redacted handoff</button>
         </section>
       </div>
     </section>
@@ -106,6 +134,62 @@
   </main>
 
   <footer>Public build plan. Not legal, medical, or investment advice. Source idea summarized from Ideabrowser public page.</footer>
+  <!-- Log event modal -->
+  <div id="logModal" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">Log event</h3>
+        <button id="closeModal" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <form id="logForm">
+        <label class="field-label">Event type
+          <select name="type" id="eventType">
+            <option value="Session note">Session note</option>
+            <option value="Crisis log">Crisis log</option>
+            <option value="Parent contact">Parent contact</option>
+            <option value="Accommodation reference">Accommodation reference</option>
+            <option value="Teacher consult">Teacher consult</option>
+          </select>
+        </label>
+        <label class="field-label">Date
+          <input type="date" name="date" id="eventDate" />
+        </label>
+        <label class="field-label">Notes
+          <textarea name="body" id="eventBody" rows="4" placeholder="Enter event notes…"></textarea>
+        </label>
+        <div id="crisisFields" class="crisis-fields" hidden>
+          <label class="field-label">Severity
+            <select name="severity" id="eventSeverity">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label class="field-label">Follow-up owner
+            <input type="text" name="followUpOwner" id="followUpOwner" placeholder="Counselor name or role" />
+          </label>
+          <label class="field-label">Follow-up due date
+            <input type="date" name="followUpDue" id="followUpDue" />
+          </label>
+        </div>
+        <label class="field-label">Visibility
+          <select name="visibility" id="eventVisibility">
+            <option value="all">All counselors</option>
+            <option value="counselor">Counselor only</option>
+            <option value="director">Director + counselor</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button type="button" id="cancelLog" class="button ghost">Cancel</button>
+          <button type="submit" class="button">Save &amp; log</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script src="script.js"></script>
 </body>
 </html>
